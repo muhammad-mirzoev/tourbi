@@ -1,0 +1,5 @@
+<a class="row" href="{% url 'service_detail' s.slug %}">
+    {% include "partials/service_icon.html" %}
+    <span class="row__txt"><b>{{ s.name }}</b><small>{{ s.short }}</small></span>
+    <span class="row__chev" aria-hidden="true">›</span>
+  </a>

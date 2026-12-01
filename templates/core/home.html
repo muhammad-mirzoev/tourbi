@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load tr %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero__in">
+    <h1>{% t "hero.title" %}</h1>
+    <p>{% t "hero.text" %}</p>
+    <form class="search" role="search" action="{% url 'services' %}" method="get">
+      <input type="search" name="q" maxlength="100"
+             placeholder="{% t 'search.placeholder' %}" aria-label="{% t 'search.placeholder' %}">
+    </form>
+    <a class="btn btn--light" href="{% url 'routes' %}">📍 {% t "hero.cta" %}</a>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section__head">
+    <h2>{% t "home.popular" %}</h2>
+    <a href="{% url 'services' %}">{% t "home.all" %} ›</a>
+  </div>
+  {% if featured %}
+    <div class="tiles">
+      {% for s in featured %}{% include "partials/service_tile.html" %}{% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">{% t "services.empty" %}</p>
+  {% endif %}
+</section>
+{% endblock %}

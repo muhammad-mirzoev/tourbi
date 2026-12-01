@@ -1,0 +1,75 @@
+{% load static tr %}
+<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e6fd9">
+  <title>{% block title %}{{ SITE_NAME }}{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+{% with active=request.resolver_match.url_name %}
+
+<header class="topbar">
+  <div class="container topbar__in">
+    <a class="brand" href="{% url 'home' %}">
+      {% include "partials/logo.html" %}
+      <span class="brand__name">Bish<b>Tour</b></span>
+    </a>
+    <span class="brand__tag">{% t "site.tagline" %}</span>
+
+    <nav class="nav-desktop" aria-label="Main">
+      <a href="{% url 'home' %}"     class="{% if active == 'home' %}is-active{% endif %}">{% t "nav.home" %}</a>
+      <a href="{% url 'services' %}" class="{% if active == 'services' %}is-active{% endif %}">{% t "nav.services" %}</a>
+      <a href="{% url 'routes' %}"   class="{% if active == 'routes' %}is-active{% endif %}">{% t "nav.routes" %}</a>
+      <a href="{% url 'profile' %}"  class="{% if active == 'profile' %}is-active{% endif %}">{% t "nav.profile" %}</a>
+    </nav>
+
+    <div class="lang" data-lang>
+      <button class="lang__btn" type="button" aria-haspopup="true" aria-expanded="false">
+        <span aria-hidden="true">🌐</span> {{ LANGUAGE_CODE|upper|slice:":2" }} <span aria-hidden="true">▾</span>
+      </button>
+      <ul class="lang__menu">
+        {% for code, name in LANGUAGES %}
+          {% switch_lang_url code as nxt %}
+          <li>
+            <a href="{% url 'set_language' code %}?next={{ nxt|urlencode }}"
+               class="{% if code == LANGUAGE_CODE %}is-current{% endif %}">
+              {{ name }}{% if code == LANGUAGE_CODE %} ✓{% endif %}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main>{% block content %}{% endblock %}</main>
+
+<!-- Нижнее меню для телефонов (на широких экранах скрыто) -->
+<nav class="tabbar" aria-label="Main mobile">
+  <a href="{% url 'home' %}" class="{% if active == 'home' %}is-active{% endif %}">
+    <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+    <span>{% t "nav.home" %}</span>
+  </a>
+  <a href="{% url 'services' %}" class="{% if active == 'services' %}is-active{% endif %}">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>{% t "nav.services" %}</span>
+  </a>
+  <a href="{% url 'routes' %}" class="{% if active == 'routes' %}is-active{% endif %}">
+    <svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+    <span>{% t "nav.routes" %}</span>
+  </a>
+  <a href="{% url 'profile' %}" class="{% if active == 'profile' %}is-active{% endif %}">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+    <span>{% t "nav.profile" %}</span>
+  </a>
+</nav>
+
+{% endwith %}
+<script src="{% static 'js/main.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,5 @@
+Django==5.2.19
+pillow==13.0.0
+psycopg2-binary==2.9.11
+python-decouple==3.8
+python-dotenv==1.2.2

@@ -1,0 +1,3 @@
+<span class="icon" style="background: {{ s.icon_color }}">
+    {% if s.logo %}<img src="{{ s.logo.url }}" alt="">{% else %}{{ s.icon_letter|default:s.name|slice:":2" }}{% endif %}
+  </span>

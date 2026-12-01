@@ -1,0 +1,5 @@
+<a class="tile" href="{% url 'service_detail' s.slug %}">
+    {% include "partials/service_icon.html" %}
+    <span class="tile__name">{{ s.name }}</span>
+    <span class="tile__desc">{{ s.short }}</span>
+  </a>

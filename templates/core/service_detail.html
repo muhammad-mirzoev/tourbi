@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load tr %}
+
+{% block title %}{{ service.name }} · {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="container section detail">
+  <a class="back" href="{% url 'services' %}">‹ {% t "detail.back" %}</a>
+
+  <div class="detail__head">
+    {% include "partials/service_icon.html" with s=service %}
+    <div>
+      <h1>{{ service.name }}</h1>
+      <p class="muted">{{ service.short }}</p>
+    </div>
+  </div>
+
+  {% if service.description %}<p>{{ service.description|linebreaksbr }}</p>{% endif %}
+
+  <div class="actions">
+    {% if service.website_url %}
+      <a class="btn btn--primary" href="{{ service.website_url }}" target="_blank" rel="noopener noreferrer">
+        {% t "btn.website" %} ↗</a>
+    {% endif %}
+    {% if service.google_play_url %}
+      <a class="btn btn--outline" href="{{ service.google_play_url }}" target="_blank" rel="noopener noreferrer">
+        ▶ Google Play</a>
+    {% endif %}
+    {% if service.app_store_url %}
+      <a class="btn btn--outline" href="{{ service.app_store_url }}" target="_blank" rel="noopener noreferrer">
+         App Store</a>
+    {% endif %}
+  </div>
+
+  <p class="notice">{% t "detail.disclaimer" %}</p>
+
+  <p class="muted small">
+    {% t "detail.verified" %}: {{ service.last_verified_at|date:"d.m.Y" }}
+    {% if service.source_name %}· {{ service.source_name }}{% endif %}
+    {% if service.is_stale %}<span class="tag tag--warn">{% t "detail.stale" %}</span>{% endif %}
+  </p>
+
+  {% if similar %}
+    <h2>{% t "detail.similar" %}</h2>
+    <div class="list">
+      {% for s in similar %}{% include "partials/service_row.html" %}{% endfor %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

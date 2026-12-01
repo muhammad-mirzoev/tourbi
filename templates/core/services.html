@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load tr %}
+
+{% block title %}{% t "services.title" %} · {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="container section">
+  <h1>{% t "services.title" %}</h1>
+  <p class="muted">{% t "services.subtitle" %}</p>
+
+  <form class="search search--light" method="get" role="search">
+    {% if current_cat %}<input type="hidden" name="cat" value="{{ current_cat }}">{% endif %}
+    <input type="search" name="q" value="{{ q }}" maxlength="100"
+           placeholder="{% t 'search.placeholder' %}" aria-label="{% t 'search.placeholder' %}">
+  </form>
+
+  <div class="chips">
+    <a class="chip {% if not current_cat %}is-active{% endif %}"
+       href="?{% if q %}q={{ q|urlencode }}{% endif %}">{% t "home.all" %}</a>
+    {% for c in categories %}
+      <a class="chip {% if c.slug == current_cat %}is-active{% endif %}"
+         href="?cat={{ c.slug }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}">{{ c.icon }} {{ c.name }}</a>
+    {% endfor %}
+  </div>
+
+  {% if services %}
+    <div class="list">
+      {% for s in services %}{% include "partials/service_row.html" %}{% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">{% t "services.empty" %}</p>
+  {% endif %}
+</section>
+{% endblock %}
